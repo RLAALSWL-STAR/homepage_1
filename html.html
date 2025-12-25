@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>방송 기획 홈페이지</title>
+    
+    <!-- CSS를 여기에 직접 넣어요 -->
+    <style>
+        /* 전체 페이지 설정 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* 맨 위 헤더 부분 꾸미기 */
+        .header {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #999;
+            font-size: 1.1em;
+        }
+
+        /* 전체 컨테이너 */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* 각 섹션 꾸미기 */
+        .form-section,
+        .list-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-section h2,
+        .list-section h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        /* 입력 폼 한 줄 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* 입력 필드 꾸미기 */
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        /* 입력 필드에 마우스 가져갔을 때 */
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+        }
+
+        /* 버튼 꾸미기 */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-delete {
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .btn-delete:hover {
+            background: #ee5a5a;
+        }
+
+        /* 저장된 항목들을 보여주는 부분 */
+        .plan-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .plan-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .plan-card h3 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 1.4em;
+        }
+
+        .plan-info {
+            margin-bottom: 10px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .plan-info strong {
+            color: #667eea;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #999;
+            padding: 40px 20px;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <!-- 맨 위 제목 부분 -->
+    <header class="header">
+        <h1>🎙️ 우리의 방송 기획실</h1>
+        <p>멋진 방송을 함께 만들어요!</p>
+    </header>
+
+    <main class="container">
+        <!-- 기획서 입력 폼 -->
+        <section class="form-section">
+            <h2>📝 방송 기획 정보 입력하기</h2>
+            
+            <!-- 방송 제목 입력 -->
+            <div class="form-group">
+                <label for="title">방송 제목:</label>
+                <input 
+                    type="text" 
+                    id="title" 
+                    placeholder="예) 재미있는 요리 방송" 
+                    maxlength="30"
+                >
+            </div>
+
+            <!-- 장르 선택 -->
+            <div class="form-group">
+                <label for="genre">방송 장르:</label>
+                <select id="genre">
+                    <option value="">선택해주세요</option>
+                    <option value="요리">🍳 요리</option>
+                    <option value="게임">🎮 게임</option>
+                    <option value="음악">🎵 음악</option>
+                    <option value="토크">💬 토크쇼</option>
+                    <option value="교육">📚 교육</option>
+                </select>
+            </div>
+
+            <!-- 방송 길이 입력 -->
+            <div class="form-group">
+                <label for="duration">방송 길이 (분):</label>
+                <input 
+                    type="number" 
+                    id="duration" 
+                    placeholder="60" 
+                    min="1" 
+                    max="480"
+                >
+            </div>
+
+            <!-- 출연자 입력 -->
+            <div class="form-group">
+                <label for="cast">출연자:</label>
+                <input 
+                    type="text" 
+                    id="cast" 
+                    placeholder="예) 김철수, 박영희" 
+                    maxlength="50"
+                >
+            </div>
+
+            <!-- 기획안 입력 -->
+            <div class="form-group">
+                <label for="plan">기획안:</label>
+                <textarea 
+                    id="plan" 
+                    placeholder="방송 기획안을 자유롭게 적어주세요!" 
+                    rows="5"
+                ></textarea>
+            </div>
+
+            <!-- 저장 버튼 -->
+            <button id="saveBtn" class="btn btn-primary">💾 저장하기</button>
+        </section>
+
+        <!-- 저장된 기획들을 보여주는 부분 -->
+        <section class="list-section">
+            <h2>📺 저장된 방송 기획 목록</h2>
+            <div id="planList" class="plan-list">
+                <!-- 여기에 저장된 항목들이 나타나요 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- JavaScript를 여기에 직접 넣어요 -->
+    <script>
+        // 페이지가 시작될 때 실행되는 부분
+        document.addEventListener('DOMContentLoaded', function() {
+            // localStorage에서 저장된 기획들을 불러와요
+            loadPlans();
+        });
+
+        // 저장 버튼 클릭했을 때
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            // 입력된 값들을 가져와요
+            const title = document.getElementById('title').value;
+            const genre = document.getElementById('genre').value;
+            const duration = document.getElementById('duration').value;
+            const cast = document.getElementById('cast').value;
+            const plan = document.getElementById('plan').value;
+
+            // 모든 필드가 입력되었는지 확인해요
+            if (!title || !genre || !duration || !cast || !plan) {
+                alert('모든 항목을 입력해주세요! 😊');
+                return;
+            }
+
+            // 새로운 기획 객체를 만들어요
+            const newPlan = {
+                id: Date.now(), // 시간을 이용해서 고유한 번호 만들기
+                title: title,
+                genre: genre,
+                duration: duration,
+                cast: cast,
+                plan: plan,
+                date: new Date().toLocaleDateString('ko-KR')
+            };
+
+            // localStorage에서 저장된 기획들을 가져와요
+            let plans = JSON.parse(localStorage.getItem('plans')) || [];
+            
+            // 새로운 기획을 목록에 추가해요
+            plans.push(newPlan);
+            
+            // 다시 저장해요
+            localStorage.setItem('plans', JSON.stringify(plans));
+
+            // 입력 폼을 비워요 (초기화)
+            clearForm();
+
+            // 화면에 다시 보여줘요
+            loadPlans();
+
+            // 축하 메시지를 띄워요
+            alert('기획이 저장되었어요! 🎉');
+        });
+
+        // 저장된 기획들을 화면에 보여주는 함수
+        function loadPlans() {
+            // localStorage에서 기획들을 가져와요
+            const plans = JSON.parse(localStorage.getItem('plans')) || [];
+            const planList = document.getElementById('planList');
+
+            // 기존 항목들을 모두 지워요
+            planList.innerHTML = '';
+
+            // 저장된 기획이 없으면
+            if (plans.length === 0) {
+                planList.innerHTML = '<div class="empty-message">아직 저장된 기획이 없어요. 첫 번째 기획을 만들어보세요! 📝</div>';
+                return;
+            }
+
+            // 저장된 기획들을 역순으로 보여줘요 (최신순)
+            plans.reverse().forEach(function(item) {
+                // HTML 카드를 만들어요
+                const card = document.createElement('div');
+                card.className = 'plan-card';
+
+                card.innerHTML = `
+                    <h3>${item.title}</h3>
+                    <div class="plan-info">
+                        <strong>📅 저장일:</strong> ${item.date}
+                    </div>
+                    <div class="plan-info">
+                        <strong>🎬 장르:</strong> ${item.genre}
+                    </div>
+                    <div class="plan-info">
+                        <strong>⏱️ 방송 길이:</strong> ${item.duration}분
+                    </div>
+                    <div class="plan-info">
+                        <strong>👥 출연자:</strong> ${item.cast}
+                    </div>
+                    <div class="plan-info">
+                        <strong>💡 기획안:</strong> <br>${item.plan}
+                    </div>
+                    <button class="btn btn-delete" onclick="deletePlan(${item.id})">🗑️ 삭제</button>
+                `;
+
+                // 만든 카드를 페이지에 추가해요
+                planList.appendChild(card);
+            });
+        }
+
+        // 입력 폼을 비워주는 함수
+        function clearForm() {
+            document.getElementById('title').value = '';
+            document.getElementById('genre').value = '';
+            document.getElementById('duration').value = '';
+            document.getElementById('cast').value = '';
+            document.getElementById('plan').value = '';
+        }
+
+        // 기획을 삭제하는 함수
+        function deletePlan(id) {
+            // 정말로 삭제할지 확인해요
+            if (confirm('정말 삭제할까요? 😢')) {
+                // localStorage에서 모든 기획을 가져와요
+                let plans = JSON.parse(localStorage.getItem('plans')) || [];
+                
+                // 해당 id의 기획만 빼고 나머지만 남겨요
+                plans = plans.filter(function(plan) {
+                    return plan.id !== id;
+                });
+                
+                // 다시 저장해요
+                localStorage.setItem('plans', JSON.stringify(plans));
+
+                // 화면에 다시 보여줘요
+                loadPlans();
+
+                alert('기획이 삭제되었어요! 👋');
+            }
+        }
+    </script>
+</body>
+</html>
